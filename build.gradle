@@ -1,0 +1,38 @@
+// Top-level Gradle configuration for the multi-module project.
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Add classpath dependencies here if you need to apply buildscript plugins
+        // from the buildscript classpath (example: Google Services plugin).
+        // classpath 'com.google.gms:google-services:4.3.15'
+
+        // Add Android Gradle Plugin so 'com.android.application' / 'com.android.library'
+        // can be resolved when mistakenly applied in the root project or when using
+        // legacy buildscript plugin application.
+        classpath "com.android.tools.build:gradle:7.4.2"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Configure unified build directory (keeps Android build outputs inside android/)
+rootProject.buildDir = "../build"
+
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    // Evaluation of :app happens in android/ module where Android plugin is applied
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
